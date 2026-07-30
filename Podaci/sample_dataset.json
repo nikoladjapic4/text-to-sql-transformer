@@ -1,0 +1,52 @@
+[
+  {
+    "question": "what is terrence ross' nationality",
+    "table_columns": ["player", "no.", "nationality", "position", "years in toronto", "school/club team"],
+    "sql": "select nationality from table where player = terrence ross"
+  },
+  {
+    "question": "how many schools or teams had jalen rose",
+    "table_columns": ["player", "no.", "nationality", "position", "years in toronto", "school/club team"],
+    "sql": "select count school/club team from table where player = jalen rose"
+  },
+  {
+    "question": "how many different college/junior/club teams provided a player to the washington capitals nhl team?",
+    "table_columns": ["pick", "player", "position", "nationality", "nhl team", "college/junior/club team"],
+    "sql": "select count college/junior/club team from table where nhl team = washington capitals"
+  },
+  {
+    "question": "how many different nationalities do the players of new jersey devils come from?",
+    "table_columns": ["pick", "player", "position", "nationality", "nhl team", "college/junior/club team"],
+    "sql": "select count nationality from table where nhl team = new jersey devils"
+  },
+  {
+    "question": "what is the nationality of the player from vancouver canucks?",
+    "table_columns": ["pick", "player", "position", "nationality", "nhl team", "college/junior/club team"],
+    "sql": "select nationality from table where nhl team = vancouver canucks"
+  },
+  {
+    "question": "what club was in toronto 1995-96",
+    "table_columns": ["player", "no.", "nationality", "position", "years in toronto", "school/club team"],
+    "sql": "select school/club team from table where years in toronto = 1995-96"
+  },
+  {
+    "question": "list the # for ships commissioned on december 18, 1965.",
+    "table_columns": ["#", "shipyard", "laid down", "launched", "commissioned", "fleet", "status"],
+    "sql": "select # from table where commissioned = december 18, 1965"
+  },
+  {
+    "question": "what was the date of the race in misano?",
+    "table_columns": ["no", "date", "round", "circuit", "pole position", "fastest lap", "race winner", "report"],
+    "sql": "select date from table where circuit = misano"
+  },
+  {
+    "question": "what's dorain anneck's pick number?",
+    "table_columns": ["pick", "player", "position", "nationality", "nhl team", "college/junior/club team"],
+    "sql": "select pick from table where player = dorain anneck"
+  },
+  {
+    "question": "what could a spanish coronel be addressed as in the commonwealth military?",
+    "table_columns": ["equivalent nato rank code", "rank in spanish", "rank in english", "commonwealth equivalent", "us air force equivalent"],
+    "sql": "select commonwealth equivalent from table where rank in spanish = coronel"
+  }
+]

@@ -1,0 +1,106 @@
+﻿DEMONSTRACIJA - TEXT-TO-SQL MODEL
+==============================================================================
+Pokretanje:   cd C:\Users\Nikola\Desktop\SIBP\Kod
+              python infer.py
+==============================================================================
+
+------------------------------------------------------------------------------
+PRIMER 1
+------------------------------------------------------------------------------
+columns:  player, no, nationality, position, years in toronto, school/club team
+
+recenica: what is terrence ross nationality
+
+izlaz:    select nationality from table where player = terrence ross
+
+
+------------------------------------------------------------------------------
+PRIMER 2
+------------------------------------------------------------------------------
+columns:  player, no, nationality, position, years in toronto, school/club team
+
+recenica: what position does terrence ross play
+
+izlaz:    select position from table where player = terrence ross
+
+
+------------------------------------------------------------------------------
+PRIMER 3
+------------------------------------------------------------------------------
+columns:  player, no, nationality, position, years in toronto, school/club team
+
+recenica: what is the pick number of jalen rose
+
+izlaz:    select min no from table where player = jalen rose
+
+
+------------------------------------------------------------------------------
+PRIMER 4
+------------------------------------------------------------------------------
+columns:  pick, player, position, nationality, nhl team, college/junior/club team
+
+recenica: what is the nationality of the player from vancouver canucks
+
+izlaz:    select nationality from table where nhl team = vancouver canucks
+
+
+------------------------------------------------------------------------------
+PRIMER 5
+------------------------------------------------------------------------------
+columns:  pick, player, position, nationality, nhl team, college/junior/club team
+
+recenica: what is the position of the player from vancouver canucks
+
+izlaz:    select position from table where nhl team = vancouver canucks
+
+
+------------------------------------------------------------------------------
+PRIMER 6
+------------------------------------------------------------------------------
+columns:  pick, player, position, nationality, nhl team, college/junior/club team
+
+recenica: how many players are from the vancouver canucks
+
+izlaz:    select count player from table where nhl team = vancouver canucks
+
+
+------------------------------------------------------------------------------
+PRIMER 7
+------------------------------------------------------------------------------
+columns:  pick, player, position, nationality, nhl team, college/junior/club team
+
+recenica: what is the nationality of the player from washington capitals
+
+izlaz:    select nationality from table where nhl team = washington capitals
+
+
+------------------------------------------------------------------------------
+PRIMER 8
+------------------------------------------------------------------------------
+columns:  pick, player, position, nationality, nhl team, college/junior/club team
+
+recenica: how many different nationalities do the players of new jersey devils come from
+
+izlaz:    select count nationality from table where nhl team = new jersey devils
+
+
+------------------------------------------------------------------------------
+PRIMER 9
+------------------------------------------------------------------------------
+columns:  pick, player, position, nationality, nhl team, college/junior/club team
+
+recenica: what is the position of the player picked by the new jersey devils
+
+izlaz:    select position from table where nhl team = new jersey devils
+
+
+------------------------------------------------------------------------------
+PRIMER 10
+------------------------------------------------------------------------------
+columns:  pick, player, position, nationality, nhl team, college/junior/club team
+
+recenica: how many nationalities are there for the new jersey devils
+
+izlaz:    select count nationality from table where nhl team = new jersey devils
+
+

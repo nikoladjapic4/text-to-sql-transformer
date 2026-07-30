@@ -1,0 +1,109 @@
+SAMPLE DATASET - 10 PRIMERA (Text-to-SQL)
+==============================================================================
+Ovo su primeri iz WikiSQL skupa (pitanje + kolone tabele + tacan SQL).
+"ocekivano" = tacan SQL iz dataseta (referentni odgovor).
+
+Pokretanje:   cd C:\Users\Nikola\Desktop\SIBP\Kod
+              python infer.py "<recenica>" --columns <kolone>
+==============================================================================
+
+
+------------------------------------------------------------------------------
+PRIMER 1
+------------------------------------------------------------------------------
+columns:    player, no., nationality, position, years in toronto, school/club team
+
+recenica:   what is terrence ross' nationality
+
+ocekivano:  select nationality from table where player = terrence ross
+
+
+------------------------------------------------------------------------------
+PRIMER 2
+------------------------------------------------------------------------------
+columns:    player, no., nationality, position, years in toronto, school/club team
+
+recenica:   how many schools or teams had jalen rose
+
+ocekivano:  select count school/club team from table where player = jalen rose
+
+
+------------------------------------------------------------------------------
+PRIMER 3
+------------------------------------------------------------------------------
+columns:    pick, player, position, nationality, nhl team, college/junior/club team
+
+recenica:   how many different college/junior/club teams provided a player to the washington capitals nhl team?
+
+ocekivano:  select count college/junior/club team from table where nhl team = washington capitals
+
+
+------------------------------------------------------------------------------
+PRIMER 4
+------------------------------------------------------------------------------
+columns:    pick, player, position, nationality, nhl team, college/junior/club team
+
+recenica:   how many different nationalities do the players of new jersey devils come from?
+
+ocekivano:  select count nationality from table where nhl team = new jersey devils
+
+
+------------------------------------------------------------------------------
+PRIMER 5
+------------------------------------------------------------------------------
+columns:    pick, player, position, nationality, nhl team, college/junior/club team
+
+recenica:   what is the nationality of the player from vancouver canucks?
+
+ocekivano:  select nationality from table where nhl team = vancouver canucks
+
+
+------------------------------------------------------------------------------
+PRIMER 6
+------------------------------------------------------------------------------
+columns:    player, no., nationality, position, years in toronto, school/club team
+
+recenica:   what club was in toronto 1995-96
+
+ocekivano:  select school/club team from table where years in toronto = 1995-96
+
+
+------------------------------------------------------------------------------
+PRIMER 7
+------------------------------------------------------------------------------
+columns:    #, shipyard, laid down, launched, commissioned, fleet, status
+
+recenica:   list the # for ships commissioned on december 18, 1965.
+
+ocekivano:  select # from table where commissioned = december 18, 1965
+
+
+------------------------------------------------------------------------------
+PRIMER 8
+------------------------------------------------------------------------------
+columns:    no, date, round, circuit, pole position, fastest lap, race winner, report
+
+recenica:   what was the date of the race in misano?
+
+ocekivano:  select date from table where circuit = misano
+
+
+------------------------------------------------------------------------------
+PRIMER 9
+------------------------------------------------------------------------------
+columns:    pick, player, position, nationality, nhl team, college/junior/club team
+
+recenica:   what's dorain anneck's pick number?
+
+ocekivano:  select pick from table where player = dorain anneck
+
+
+------------------------------------------------------------------------------
+PRIMER 10
+------------------------------------------------------------------------------
+columns:    equivalent nato rank code, rank in spanish, rank in english, commonwealth equivalent, us air force equivalent
+
+recenica:   what could a spanish coronel be addressed as in the commonwealth military?
+
+ocekivano:  select commonwealth equivalent from table where rank in spanish = coronel
+

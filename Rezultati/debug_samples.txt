@@ -1,0 +1,199 @@
+===== Example 1 =====
+INPUT (question + schema): what is terrence ross' nationality [SEP] player [SEP] no. [SEP] nationality [SEP] position [SEP] years in toronto [SEP] school/club team
+SCHEMA COLUMNS           : ['player', 'no.', 'nationality', 'position', 'years in toronto', 'school/club team']
+GOLD SQL                 : select nationality from table where player = terrence ross
+PREDICTED SQL            : select nationality from table where player = terrence ross
+WHERE column (predicted) : player
+WHERE value  (predicted) : terrence ross
+column exists in schema? : True
+value exists in table?   : True
+
+===== Example 2 =====
+INPUT (question + schema): what clu was in toronto 1995-96 [SEP] player [SEP] no. [SEP] nationality [SEP] position [SEP] years in toronto [SEP] school/club team
+SCHEMA COLUMNS           : ['player', 'no.', 'nationality', 'position', 'years in toronto', 'school/club team']
+GOLD SQL                 : select school/club team from table where years in toronto = 1995-96
+PREDICTED SQL            : select nationality from table where years in toronto = 1995 - 96
+WHERE column (predicted) : years in toronto
+WHERE value  (predicted) : 1995 - 96
+column exists in schema? : True
+value exists in table?   : False
+
+===== Example 3 =====
+INPUT (question + schema): which club was in toronto 2003-06 [SEP] player [SEP] no. [SEP] nationality [SEP] position [SEP] years in toronto [SEP] school/club team
+SCHEMA COLUMNS           : ['player', 'no.', 'nationality', 'position', 'years in toronto', 'school/club team']
+GOLD SQL                 : select school/club team from table where years in toronto = 2003-06
+PREDICTED SQL            : select school / club team from table where years in toronto = 2003 - 06
+WHERE column (predicted) : years in toronto
+WHERE value  (predicted) : 2003 - 06
+column exists in schema? : True
+value exists in table?   : False
+
+===== Example 4 =====
+INPUT (question + schema): how many schools or teams had jalen rose [SEP] player [SEP] no. [SEP] nationality [SEP] position [SEP] years in toronto [SEP] school/club team
+SCHEMA COLUMNS           : ['player', 'no.', 'nationality', 'position', 'years in toronto', 'school/club team']
+GOLD SQL                 : select count school/club team from table where player = jalen rose
+PREDICTED SQL            : select count school / club team from table where player = jalen rose
+WHERE column (predicted) : player
+WHERE value  (predicted) : jalen rose
+column exists in schema? : True
+value exists in table?   : True
+
+===== Example 5 =====
+INPUT (question + schema): where was assen held? [SEP] no [SEP] date [SEP] round [SEP] circuit [SEP] pole position [SEP] fastest lap [SEP] race winner [SEP] report
+SCHEMA COLUMNS           : ['no', 'date', 'round', 'circuit', 'pole position', 'fastest lap', 'race winner', 'report']
+GOLD SQL                 : select round from table where circuit = assen
+PREDICTED SQL            : select circuit from table where circuit =
+WHERE column (predicted) : None
+WHERE value  (predicted) : None
+column exists in schema? : None
+value exists in table?   : None
+
+===== Example 6 =====
+INPUT (question + schema): what was the number of race that kevin curtain won? [SEP] no [SEP] date [SEP] round [SEP] circuit [SEP] pole position [SEP] fastest lap [SEP] race winner [SEP] report
+SCHEMA COLUMNS           : ['no', 'date', 'round', 'circuit', 'pole position', 'fastest lap', 'race winner', 'report']
+GOLD SQL                 : select count no from table where pole position = kevin curtain
+PREDICTED SQL            : select count race no from table where winner = kevin
+WHERE column (predicted) : winner
+WHERE value  (predicted) : kevin
+column exists in schema? : False
+value exists in table?   : False
+
+===== Example 7 =====
+INPUT (question + schema): what was the date of the race in misano? [SEP] no [SEP] date [SEP] round [SEP] circuit [SEP] pole position [SEP] fastest lap [SEP] race winner [SEP] report
+SCHEMA COLUMNS           : ['no', 'date', 'round', 'circuit', 'pole position', 'fastest lap', 'race winner', 'report']
+GOLD SQL                 : select date from table where circuit = misano
+PREDICTED SQL            : select date from table where circuit =
+WHERE column (predicted) : None
+WHERE value  (predicted) : None
+column exists in schema? : None
+value exists in table?   : None
+
+===== Example 8 =====
+INPUT (question + schema): how many different positions did sherbrooke faucons (qmjhl) provide in the draft? [SEP] pick [SEP] player [SEP] position [SEP] nationality [SEP] nhl team [SEP] college/junior/club team
+SCHEMA COLUMNS           : ['pick', 'player', 'position', 'nationality', 'nhl team', 'college/junior/club team']
+GOLD SQL                 : select count position from table where college/junior/club team = sherbrooke faucons (qmjhl)
+PREDICTED SQL            : select count position from table where player = ( qmjhl )
+WHERE column (predicted) : player
+WHERE value  (predicted) : ( qmjhl )
+column exists in schema? : True
+value exists in table?   : False
+
+===== Example 9 =====
+INPUT (question + schema): what are the nationalities of the player picked from thunder bay flyers (ushl) [SEP] pick [SEP] player [SEP] position [SEP] nationality [SEP] nhl team [SEP] college/junior/club team
+SCHEMA COLUMNS           : ['pick', 'player', 'position', 'nationality', 'nhl team', 'college/junior/club team']
+GOLD SQL                 : select nationality from table where college/junior/club team = thunder bay flyers (ushl)
+PREDICTED SQL            : select nationality from table where nhl team = thunder bay flyers ( )
+WHERE column (predicted) : nhl team
+WHERE value  (predicted) : thunder bay flyers ( )
+column exists in schema? : True
+value exists in table?   : False
+
+===== Example 10 =====
+INPUT (question + schema): how many different college/junior/club teams provided a player to the washington capitals nhl team? [SEP] pick [SEP] player [SEP] position [SEP] nationality [SEP] nhl team [SEP] college/junior/club team
+SCHEMA COLUMNS           : ['pick', 'player', 'position', 'nationality', 'nhl team', 'college/junior/club team']
+GOLD SQL                 : select count college/junior/club team from table where nhl team = washington capitals
+PREDICTED SQL            : select count college / junior / club team from table where nhl team = washington capitals
+WHERE column (predicted) : nhl team
+WHERE value  (predicted) : washington capitals
+column exists in schema? : True
+value exists in table?   : True
+
+===== Example 11 =====
+INPUT (question + schema): how many different nationalities do the players of new jersey devils come from? [SEP] pick [SEP] player [SEP] position [SEP] nationality [SEP] nhl team [SEP] college/junior/club team
+SCHEMA COLUMNS           : ['pick', 'player', 'position', 'nationality', 'nhl team', 'college/junior/club team']
+GOLD SQL                 : select count nationality from table where nhl team = new jersey devils
+PREDICTED SQL            : select count nationality from table where nhl team = new jersey devils
+WHERE column (predicted) : nhl team
+WHERE value  (predicted) : new jersey devils
+column exists in schema? : True
+value exists in table?   : True
+
+===== Example 12 =====
+INPUT (question + schema): what's dorain anneck's pick number? [SEP] pick [SEP] player [SEP] position [SEP] nationality [SEP] nhl team [SEP] college/junior/club team
+SCHEMA COLUMNS           : ['pick', 'player', 'position', 'nationality', 'nhl team', 'college/junior/club team']
+GOLD SQL                 : select pick from table where player = dorain anneck
+PREDICTED SQL            : select count pick from table where player =
+WHERE column (predicted) : None
+WHERE value  (predicted) : None
+column exists in schema? : None
+value exists in table?   : None
+
+===== Example 13 =====
+INPUT (question + schema): what is the nationality of the player from vancouver canucks? [SEP] pick [SEP] player [SEP] position [SEP] nationality [SEP] nhl team [SEP] college/junior/club team
+SCHEMA COLUMNS           : ['pick', 'player', 'position', 'nationality', 'nhl team', 'college/junior/club team']
+GOLD SQL                 : select nationality from table where nhl team = vancouver canucks
+PREDICTED SQL            : select nationality from table where nhl team = vancouver canucks
+WHERE column (predicted) : nhl team
+WHERE value  (predicted) : vancouver canucks
+column exists in schema? : True
+value exists in table?   : True
+
+===== Example 14 =====
+INPUT (question + schema): what's the pick number of the player from springfield olympics (nejhl)? [SEP] pick [SEP] player [SEP] position [SEP] nationality [SEP] nhl team [SEP] college/junior/club team
+SCHEMA COLUMNS           : ['pick', 'player', 'position', 'nationality', 'nhl team', 'college/junior/club team']
+GOLD SQL                 : select pick from table where college/junior/club team = springfield olympics (nejhl)
+PREDICTED SQL            : select count pick from table where nhl team = springfield olympics ( )
+WHERE column (predicted) : nhl team
+WHERE value  (predicted) : springfield olympics ( )
+column exists in schema? : True
+value exists in table?   : False
+
+===== Example 15 =====
+INPUT (question + schema): when were the ships launched that were laid down on september 1, 1964? [SEP] # [SEP] shipyard [SEP] laid down [SEP] launched [SEP] commissioned [SEP] fleet [SEP] status
+SCHEMA COLUMNS           : ['#', 'shipyard', 'laid down', 'launched', 'commissioned', 'fleet', 'status']
+GOLD SQL                 : select launched from table where laid down = september 1, 1964
+PREDICTED SQL            : select launched from table where laid down = september 1 , 1964
+WHERE column (predicted) : laid down
+WHERE value  (predicted) : september 1 , 1964
+column exists in schema? : True
+value exists in table?   : False
+
+===== Example 16 =====
+INPUT (question + schema): list the # for ships commissioned on december 18, 1965. [SEP] # [SEP] shipyard [SEP] laid down [SEP] launched [SEP] commissioned [SEP] fleet [SEP] status
+SCHEMA COLUMNS           : ['#', 'shipyard', 'laid down', 'launched', 'commissioned', 'fleet', 'status']
+GOLD SQL                 : select # from table where commissioned = december 18, 1965
+PREDICTED SQL            : select # from table where commissioned = december 18 , 1965
+WHERE column (predicted) : commissioned
+WHERE value  (predicted) : december 18 , 1965
+column exists in schema? : True
+value exists in table?   : False
+
+===== Example 17 =====
+INPUT (question + schema): list the # for ships commissioned on september 30, 1967. [SEP] # [SEP] shipyard [SEP] laid down [SEP] launched [SEP] commissioned [SEP] fleet [SEP] status
+SCHEMA COLUMNS           : ['#', 'shipyard', 'laid down', 'launched', 'commissioned', 'fleet', 'status']
+GOLD SQL                 : select # from table where commissioned = september 30, 1967
+PREDICTED SQL            : select # from table where commissioned = september 30 , 1967
+WHERE column (predicted) : commissioned
+WHERE value  (predicted) : september 30 , 1967
+column exists in schema? : True
+value exists in table?   : False
+
+===== Example 18 =====
+INPUT (question + schema): when were ships laid down that were commissioned on october 29, 1965? [SEP] # [SEP] shipyard [SEP] laid down [SEP] launched [SEP] commissioned [SEP] fleet [SEP] status
+SCHEMA COLUMNS           : ['#', 'shipyard', 'laid down', 'launched', 'commissioned', 'fleet', 'status']
+GOLD SQL                 : select laid down from table where commissioned = october 29, 1965
+PREDICTED SQL            : select laid down from table where commissioned = october 29 , 1965
+WHERE column (predicted) : commissioned
+WHERE value  (predicted) : october 29 , 1965
+column exists in schema? : True
+value exists in table?   : False
+
+===== Example 19 =====
+INPUT (question + schema): what could a spanish coronel be addressed as in the commonwealth military? [SEP] equivalent nato rank code [SEP] rank in spanish [SEP] rank in english [SEP] commonwealth equivalent [SEP] us air force equivalent
+SCHEMA COLUMNS           : ['equivalent nato rank code', 'rank in spanish', 'rank in english', 'commonwealth equivalent', 'us air force equivalent']
+GOLD SQL                 : select commonwealth equivalent from table where rank in spanish = coronel
+PREDICTED SQL            : select max rank in spanish from table where municipal equivalent =
+WHERE column (predicted) : None
+WHERE value  (predicted) : None
+column exists in schema? : None
+value exists in table?   : None
+
+===== Example 20 =====
+INPUT (question + schema): give me a list of all spanish officer titles that could receive recognition as group captain in english [SEP] equivalent nato rank code [SEP] rank in spanish [SEP] rank in english [SEP] commonwealth equivalent [SEP] us air force equivalent
+SCHEMA COLUMNS           : ['equivalent nato rank code', 'rank in spanish', 'rank in english', 'commonwealth equivalent', 'us air force equivalent']
+GOLD SQL                 : select rank in english from table where commonwealth equivalent = group captain
+PREDICTED SQL            : select spanish rank from table where english in english = group captain
+WHERE column (predicted) : english in english
+WHERE value  (predicted) : group captain
+column exists in schema? : False
+value exists in table?   : True
