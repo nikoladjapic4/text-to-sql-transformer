@@ -1,0 +1,15 @@
+# Model je prevelik za GitHub (100 MB limit) - ne ide u repo
+*.pt
+*.pth
+output/
+
+# Python kes
+__pycache__/
+*.pyc
+
+# PyCharm
+.idea/
+
+# OS smece
+.DS_Store
+Thumbs.db
